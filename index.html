@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Client kecil untuk bikin dan menyimpan request API, langsung dari browser." />
+    <meta name="description" content="A small client for building and saving API requests, right from the browser." />
     <title>API Tester</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,15 +18,15 @@
       <section class="hero card">
         <span class="badge">Demo Repo</span>
         <h1>API Tester</h1>
-        <p class="lead">Bikin request HTTP bebas, atur sendiri method/URL/header/auth/body,
-          dan simpan jadi collection biar bisa dipakai lagi lain waktu.</p>
+        <p class="lead">Build any HTTP request, set the method/URL/headers/auth/body yourself,
+          and save it as a collection so you can reuse it later.</p>
       </section>
 
       <section class="main-grid">
         <aside class="card panel" id="sidebarPanel">
           <div class="sidebar-head">
             <h2>Collections</h2>
-            <button class="icon-btn" id="addCollectionBtn" title="Collection baru">+ Collection</button>
+            <button class="icon-btn" id="addCollectionBtn" title="New collection">+ Collection</button>
           </div>
           <div id="collectionsList"></div>
         </aside>
@@ -34,12 +34,12 @@
         <article class="card panel">
           <div class="panel-head">
             <h2>Request</h2>
-            <p>Request dikirim lewat proxy same-origin biar tidak kena CORS.</p>
+            <p>Requests are sent through a same-origin proxy to avoid CORS.</p>
           </div>
 
           <form id="requestForm" class="request-form">
             <div class="request-name-row">
-              <input type="text" id="requestName" placeholder="Nama request (untuk disimpan)" />
+              <input type="text" id="requestName" placeholder="Request name (for saving)" />
             </div>
 
             <div class="request-line">
@@ -97,9 +97,9 @@
         <article class="card panel">
           <div class="panel-head">
             <h2>Response</h2>
-            <p id="responseMeta">Belum ada request.</p>
+            <p id="responseMeta">No request yet.</p>
           </div>
-          <pre id="responseOutput" class="code-block"># response akan tampil di sini setelah Send</pre>
+          <pre id="responseOutput" class="code-block"># the response will appear here after you click Send</pre>
         </article>
       </section>
     </main>

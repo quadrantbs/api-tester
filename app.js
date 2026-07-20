@@ -102,7 +102,7 @@ function renderCollections() {
   if (!collections.length) {
     const hint = document.createElement('p');
     hint.className = 'empty-hint';
-    hint.textContent = 'Belum ada collection. Klik "+ Collection" untuk mulai.';
+    hint.textContent = 'No collections yet. Click "+ Collection" to get started.';
     collectionsList.appendChild(hint);
     return;
   }
@@ -127,7 +127,7 @@ function renderCollections() {
     renameBtn.textContent = '✎';
     renameBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const name = prompt('Nama collection:', col.name);
+      const name = prompt('Collection name:', col.name);
       if (name && name.trim()) {
         col.name = name.trim();
         persist();
@@ -137,11 +137,11 @@ function renderCollections() {
 
     const deleteBtn = document.createElement('button');
     deleteBtn.className = 'icon-btn';
-    deleteBtn.title = 'Hapus collection';
+    deleteBtn.title = 'Delete collection';
     deleteBtn.textContent = '🗑';
     deleteBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (!confirm(`Hapus collection "${col.name}" beserta isinya?`)) return;
+      if (!confirm(`Delete collection "${col.name}" and all its requests?`)) return;
       collections = collections.filter((c) => c.id !== col.id);
       if (col.requests.some((r) => r.id === activeRequestId)) activeRequestId = null;
       persist();
@@ -157,7 +157,7 @@ function renderCollections() {
     if (!col.requests.length) {
       const hint = document.createElement('p');
       hint.className = 'empty-hint';
-      hint.textContent = 'Kosong — isi form lalu klik Save.';
+      hint.textContent = 'Empty — fill in the form and click Save.';
       list.appendChild(hint);
     }
 
@@ -180,7 +180,7 @@ function renderCollections() {
 
       const removeBtn = document.createElement('button');
       removeBtn.className = 'icon-btn';
-      removeBtn.title = 'Hapus request';
+      removeBtn.title = 'Delete request';
       removeBtn.textContent = '×';
       removeBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -213,7 +213,7 @@ function loadRequestIntoForm(req) {
 }
 
 addCollectionBtn.addEventListener('click', () => {
-  const name = prompt('Nama collection baru:');
+  const name = prompt('New collection name:');
   if (!name || !name.trim()) return;
   collections.push({ id: uid(), name: name.trim(), requests: [] });
   persist();
@@ -225,12 +225,12 @@ saveRequestBtn.addEventListener('click', () => {
   const name = requestNameEl.value.trim();
   const url = urlEl.value.trim();
   if (!name) {
-    alert('Isi nama request dulu supaya bisa disimpan.');
+    alert('Enter a request name first so it can be saved.');
     requestNameEl.focus();
     return;
   }
   if (!url) {
-    alert('Isi URL request.');
+    alert('Enter the request URL.');
     urlEl.focus();
     return;
   }
@@ -245,7 +245,7 @@ saveRequestBtn.addEventListener('click', () => {
       targetCol = collections[0];
     } else {
       const names = collections.map((c, i) => `${i + 1}. ${c.name}`).join('\n');
-      const pick = prompt(`Simpan ke collection mana?\n${names}\n\nMasukkan nomor:`, '1');
+      const pick = prompt(`Which collection to save to?\n${names}\n\nEnter a number:`, '1');
       const idx = parseInt(pick, 10) - 1;
       if (Number.isNaN(idx) || !collections[idx]) return;
       targetCol = collections[idx];
@@ -286,7 +286,7 @@ requestForm.addEventListener('submit', async (e) => {
   const bodyText = bodyEl.value.trim();
 
   if (!url) {
-    responseOutput.textContent = 'Isi URL request.';
+    responseOutput.textContent = 'Enter the request URL.';
     return;
   }
 
@@ -300,8 +300,8 @@ requestForm.addEventListener('submit', async (e) => {
     }
   }
 
-  responseMeta.textContent = 'Mengirim...';
-  responseOutput.textContent = 'Mengirim...';
+  responseMeta.textContent = 'Sending...';
+  responseOutput.textContent = 'Sending...';
   submitBtn.disabled = true;
 
   try {
@@ -334,8 +334,8 @@ requestForm.addEventListener('submit', async (e) => {
     }
   } catch (err) {
     console.error(err);
-    responseMeta.textContent = 'Request gagal';
-    responseOutput.textContent = `Request gagal: ${err.message || err}.\n\nPastikan proxy jalan (node server.js secara lokal, atau deployment Cloudflare Worker).`;
+    responseMeta.textContent = 'Request failed';
+    responseOutput.textContent = `Request failed: ${err.message || err}.\n\nMake sure the proxy is running (node server.js locally, or a Cloudflare Worker deployment).`;
   } finally {
     submitBtn.disabled = false;
   }

@@ -1,20 +1,23 @@
 # API Tester
 
-Client kecil ala Postman untuk bikin, mengirim, dan menyimpan request API langsung dari browser.
+A small Postman-like client for building, sending, and saving API requests, right from the browser.
 
-## Fitur
-- Request builder: method, URL, headers, auth (Basic API key / Bearer), body JSON.
-- Response viewer dengan status dan body yang di-pretty-print.
-- Collections: simpan request ke collection (localStorage), load ulang, rename, hapus.
-- Proxy same-origin (`POST /api/proxy`) supaya tidak kena CORS. Target ke localhost/jaringan privat ditolak.
+## Features
+- Request builder: method, URL, headers, auth (Basic API key / Bearer), JSON body.
+- Response viewer with status and pretty-printed body.
+- Collections: save requests into a collection (localStorage), reload, rename, delete.
+- Same-origin proxy (`POST /api/proxy`) to avoid CORS. Requests to localhost/private networks are rejected.
 
-## Menjalankan lokal
+## Running locally
 ```
 node server.js
 ```
-Lalu buka http://localhost:8000.
+Then open http://localhost:8000.
 
-## Deploy ke Cloudflare Workers
-```
-npx wrangler deploy
-```
+## Deploying to Cloudflare Workers
+1. Push this repo to GitHub.
+2. In the Cloudflare dashboard → **Compute (Workers)** → **Create** → **Connect to Git** → select this repo.
+3. Cloudflare automatically detects `wrangler.toml` and deploys `worker.js` along with the static assets.
+4. Open the `*.workers.dev` URL (or a custom domain) — the Send button works right away.
+
+Every `git push` to the connected branch triggers an automatic re-deploy.
