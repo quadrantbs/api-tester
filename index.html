@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Client kecil untuk bikin dan menyimpan request API, langsung dari browser." />
+    <title>API Tester</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <main class="app-shell">
+      <section class="hero card">
+        <span class="badge">Demo Repo</span>
+        <h1>API Tester</h1>
+        <p class="lead">Bikin request HTTP bebas, atur sendiri method/URL/header/auth/body,
+          dan simpan jadi collection biar bisa dipakai lagi lain waktu.</p>
+      </section>
+
+      <section class="main-grid">
+        <aside class="card panel" id="sidebarPanel">
+          <div class="sidebar-head">
+            <h2>Collections</h2>
+            <button class="icon-btn" id="addCollectionBtn" title="Collection baru">+ Collection</button>
+          </div>
+          <div id="collectionsList"></div>
+        </aside>
+
+        <article class="card panel">
+          <div class="panel-head">
+            <h2>Request</h2>
+            <p>Request dikirim lewat proxy same-origin biar tidak kena CORS.</p>
+          </div>
+
+          <form id="requestForm" class="request-form">
+            <div class="request-name-row">
+              <input type="text" id="requestName" placeholder="Nama request (untuk disimpan)" />
+            </div>
+
+            <div class="request-line">
+              <select id="method">
+                <option value="GET">GET</option>
+                <option value="POST" selected>POST</option>
+                <option value="PATCH">PATCH</option>
+                <option value="PUT">PUT</option>
+                <option value="DELETE">DELETE</option>
+              </select>
+              <input
+                type="text"
+                id="url"
+                placeholder="https://api.example.com/resource"
+                required
+              />
+            </div>
+
+            <div class="field-block">
+              <div class="field-label-row">
+                <span>Auth</span>
+              </div>
+              <div class="auth-row">
+                <select id="authType">
+                  <option value="none">No Auth</option>
+                  <option value="basic" selected>Basic Auth (API Key)</option>
+                  <option value="bearer">Bearer Token</option>
+                </select>
+                <input type="password" id="authValue" placeholder="API key / token" />
+              </div>
+            </div>
+
+            <div class="field-block">
+              <div class="field-label-row">
+                <span>Headers</span>
+                <button type="button" class="action-btn" id="addHeader">+ Header</button>
+              </div>
+              <div id="headersList" class="kv-list"></div>
+            </div>
+
+            <div class="field-block">
+              <div class="field-label-row">
+                <span>Body (JSON)</span>
+              </div>
+              <textarea id="body" class="body-input" rows="8" placeholder='{"key": "value"}'></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="saveRequestBtn">Save</button>
+              <button class="btn btn-primary" type="submit">Send</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card panel">
+          <div class="panel-head">
+            <h2>Response</h2>
+            <p id="responseMeta">Belum ada request.</p>
+          </div>
+          <pre id="responseOutput" class="code-block"># response akan tampil di sini setelah Send</pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
