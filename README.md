@@ -1,23 +1,27 @@
 # API Tester
 
-A small Postman-like client for building, sending, and saving API requests, right from the browser.
+Build a request in the browser, inspect the response, and save the request in a collection for the next test.
 
-## Features
-- Request builder: method, URL, headers, auth (Basic API key / Bearer), JSON body.
-- Response viewer with status and pretty-printed body.
-- Collections: save requests into a collection (localStorage), reload, rename, delete.
-- Same-origin proxy (`POST /api/proxy`) to avoid CORS. Requests to localhost/private networks are rejected.
+## Run locally
 
-## Running locally
-```
+With Node.js installed, run the following command from the repository root.
+
+```sh
 node server.js
 ```
-Then open http://localhost:8000.
 
-## Deploying to Cloudflare Workers
-1. Push this repo to GitHub.
-2. In the Cloudflare dashboard → **Compute (Workers)** → **Create** → **Connect to Git** → select this repo.
-3. Cloudflare automatically detects `wrangler.toml` and deploys `worker.js` along with the static assets.
-4. Open the `*.workers.dev` URL (or a custom domain) — the Send button works right away.
+Open [localhost:8000](http://localhost:8000). Choose a method, enter the URL of an API you are authorized to test, and add headers or a JSON body as needed. The response panel shows the HTTP status and formatted body.
 
-Every `git push` to the connected branch triggers an automatic re-deploy.
+## Request collections
+
+- Configure Basic, API key, or Bearer authentication in the request builder.
+- Save a request, reopen it, rename it, or delete it from its collection. Collections live in this browser’s `localStorage`.
+- Use test credentials and keep sensitive values out of saved examples, especially on shared devices.
+
+## How requests travel
+
+The browser sends requests through the same-origin `POST /api/proxy` endpoint. The proxy rejects localhost and private-network destinations. The local entry point is [server.js](server.js), and the Worker entry point is [worker.js](worker.js).
+
+## Cloudflare Workers
+
+Connect the GitHub repository under **Compute (Workers) → Create → Connect to Git**. Review [wrangler.toml](wrangler.toml) for the entry point and static assets. After deployment, open the Worker URL or configured domain and send a test request. Pushes to a connected deployment branch trigger new builds.
