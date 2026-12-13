@@ -2,6 +2,14 @@
 
 Build a request in the browser, inspect the response, and save the request in a collection for the next test.
 
+## Explore without an API
+
+Select **Local demo** and edit the JSON for **Add a book**. Run the example to see a simulated `201`. Remove the title to try `422`, or break the JSON syntax to see `400`. **List books** returns a fixed collection. These examples never call the proxy or save a book.
+
+![Local API example showing a JSON request and its simulated response](docs/preview.jpg)
+
+Choose **Live request** to return to your draft. Switching modes keeps the live inputs and response separate from the examples.
+
 ## Run locally
 
 With Node.js installed, run the following command from the repository root.

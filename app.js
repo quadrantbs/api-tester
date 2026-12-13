@@ -201,6 +201,7 @@ function renderCollections() {
 }
 
 function loadRequestIntoForm(req) {
+  showLive();
   activeRequestId = req.id;
   requestNameEl.value = req.name;
   methodEl.value = req.method;
@@ -295,7 +296,7 @@ requestForm.addEventListener('submit', async (e) => {
     try {
       body = JSON.parse(bodyText);
     } catch (err) {
-      responseOutput.textContent = `Body bukan JSON valid: ${err.message}`;
+      responseOutput.textContent = `Invalid JSON body: ${err.message}`;
       return;
     }
   }
@@ -340,6 +341,79 @@ requestForm.addEventListener('submit', async (e) => {
     submitBtn.disabled = false;
   }
 });
+
+// The examples never receive request fields, credentials or access to the proxy.
+const localMode = document.getElementById('localMode');
+const liveMode = document.getElementById('liveMode');
+const sampleRequest = document.getElementById('sampleRequest');
+const liveRequest = document.getElementById('liveRequest');
+const sampleBody = document.getElementById('sampleBody');
+const listSample = document.getElementById('listSample');
+const createSample = document.getElementById('createSample');
+const sampleOutput = responseOutput.cloneNode(false);
+const sampleMeta = responseMeta.cloneNode(false);
+sampleOutput.id = 'sampleOutput';
+sampleMeta.id = 'sampleMeta';
+responseOutput.after(sampleOutput);
+responseMeta.after(sampleMeta);
+
+function setMode(local) {
+  localMode.setAttribute('aria-pressed', local);
+  liveMode.setAttribute('aria-pressed', !local);
+  liveRequest.hidden = responseMeta.hidden = responseOutput.hidden = local;
+  sampleRequest.hidden = sampleMeta.hidden = sampleOutput.hidden = !local;
+}
+
+function showLive() {
+  setMode(false);
+  listSample.setAttribute('aria-pressed', false);
+  createSample.setAttribute('aria-pressed', false);
+}
+
+function displaySample(status, result) {
+  sampleMeta.textContent = 'Local demo  /  ' + status;
+  sampleOutput.textContent = JSON.stringify(result, null, 2);
+}
+
+function runSample() {
+  if (sampleBody.disabled) {
+    displaySample('200 OK', { books: [
+      { id: 1, title: 'A Field Guide to Rain', author: 'R. North' },
+      { id: 2, title: 'The Paper Observatory', author: 'A. Vale' }
+    ], total: 2 });
+  } else {
+    let book;
+    try { book = JSON.parse(sampleBody.value); }
+    catch { return displaySample('400 Bad Request', { error: 'Invalid JSON' }); }
+    if (typeof book?.title !== 'string' || !book.title.trim()) {
+      return displaySample('422 Unprocessable Content', { error: 'A book title is required.' });
+    }
+    displaySample('201 Created', { ...book, id: 3 });
+  }
+  if (matchMedia('(max-width: 800px)').matches) sampleMeta.scrollIntoView({block:'center'});
+}
+
+function example(post) {
+  setMode(true);
+  listSample.setAttribute('aria-pressed', !post);
+  createSample.setAttribute('aria-pressed', post);
+  document.getElementById('sampleMethod').textContent = post ? 'POST' : 'GET';
+  document.getElementById('sampleHint').textContent = post
+    ? 'Edit the title and run again. Remove it to try a validation error. Changes are never saved.'
+    : 'Returns two fictional books. Choose Add a book to try a JSON body.';
+  sampleBody.disabled = !post;
+  sampleBody.value = post ? JSON.stringify({ title: 'Letters from Orbit', author: 'J. Vega', year: 2026 }, null, 2) : '';
+  sampleBody.placeholder = 'No body for this GET request.';
+  runSample();
+}
+
+localMode.onclick = () => { if (sampleRequest.hidden) example(true); };
+liveMode.onclick = showLive;
+listSample.onclick = () => example(false);
+createSample.onclick = () => example(true);
+document.getElementById('restore').onclick = () => example(!sampleBody.disabled);
+document.getElementById('run').onclick = runSample;
+showLive();
 
 // ---------- Init ----------
 setHeaderRows(null);

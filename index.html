@@ -5,25 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="A small client for building and saving API requests, right from the browser." />
     <title>API Tester</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="bg-glow bg-glow-1"></div>
-    <div class="bg-glow bg-glow-2"></div>
-
     <main class="app-shell">
-      <section class="hero card">
-        <span class="badge">Demo Repo</span>
-        <h1>API Tester</h1>
-        <p class="lead">Build any HTTP request, set the method/URL/headers/auth/body yourself,
-          and save it as a collection so you can reuse it later.</p>
-      </section>
+      <header class="brand">
+        <h1><svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#83ebc3"/><path d="m9 13 7 7-7 7m11 0h11" fill="none" stroke="#101b23" stroke-width="3"/></svg> API Tester</h1>
+        <div class="modes" role="group" aria-label="Workspace">
+          <button id="localMode" aria-pressed="false">Local demo</button>
+          <button id="liveMode" aria-pressed="true">Live request</button>
+        </div>
+      </header>
 
       <section class="main-grid">
         <aside class="card panel" id="sidebarPanel">
+          <div class="samples">
+            <h2>Examples</h2>
+            <p>Run locally without an API key.</p>
+            <button id="listSample"><span class="method-tag method-GET">GET</span> List books</button>
+            <button id="createSample"><span class="method-tag method-POST">POST</span> Add a book</button>
+          </div>
           <div class="sidebar-head">
             <h2>Collections</h2>
             <button class="icon-btn" id="addCollectionBtn" title="New collection">+ Collection</button>
@@ -31,7 +32,21 @@
           <div id="collectionsList"></div>
         </aside>
 
-        <article class="card panel">
+        <article id="sampleRequest" class="card panel" hidden>
+          <div class="panel-head">
+            <h2>Sample request</h2>
+            <p>Simulated responses stay in this browser. Your live draft is preserved.</p>
+          </div>
+          <div class="endpoint"><b id="sampleMethod"></b> /v1/books</div>
+          <p id="sampleHint">Select an example to begin.</p>
+          <label for="sampleBody">Body · JSON</label>
+          <textarea id="sampleBody" rows="8" class="body-input" spellcheck="false"></textarea>
+          <div class="form-actions">
+            <button class="btn btn-secondary" id="restore">Reset</button>
+            <button class="btn btn-primary" id="run">Run example →</button>
+          </div>
+        </article>
+        <article id="liveRequest" class="card panel">
           <div class="panel-head">
             <h2>Request</h2>
             <p>Requests are sent through a same-origin proxy to avoid CORS.</p>
@@ -43,7 +58,7 @@
             </div>
 
             <div class="request-line">
-              <select id="method">
+              <select id="method" aria-label="Method">
                 <option value="GET">GET</option>
                 <option value="POST" selected>POST</option>
                 <option value="PATCH">PATCH</option>
@@ -63,7 +78,7 @@
                 <span>Auth</span>
               </div>
               <div class="auth-row">
-                <select id="authType">
+                <select id="authType" aria-label="Authentication">
                   <option value="none">No Auth</option>
                   <option value="basic" selected>Basic Auth (API Key)</option>
                   <option value="bearer">Bearer Token</option>
@@ -84,7 +99,7 @@
               <div class="field-label-row">
                 <span>Body (JSON)</span>
               </div>
-              <textarea id="body" class="body-input" rows="8" placeholder='{"key": "value"}'></textarea>
+              <textarea id="body" aria-label="JSON body" class="body-input" rows="5" placeholder='{"key": "value"}'></textarea>
             </div>
 
             <div class="form-actions">
@@ -97,9 +112,9 @@
         <article class="card panel">
           <div class="panel-head">
             <h2>Response</h2>
-            <p id="responseMeta">No request yet.</p>
+            <p id="responseMeta" role="status">No request yet.</p>
           </div>
-          <pre id="responseOutput" class="code-block"># the response will appear here after you click Send</pre>
+          <pre id="responseOutput" class="code-block">Send a request or choose an example to inspect its response.</pre>
         </article>
       </section>
     </main>
